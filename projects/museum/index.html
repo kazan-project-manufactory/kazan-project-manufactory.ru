@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Музейная система — Казанская Проектная Мануфактура</title>
-<meta name="description" content="Учёт коллекций, перемещения и акты. Сверка карточек при переходе с КАМИС и подготовка к Госкаталогу.">
+<meta name="description" content="Хранители ведут каталог коллекций, оформляют акты и следят за возвратами с выставок. По номеру предмета видно, где он и кто за него отвечает.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Музейная система">
-<meta property="og:description" content="Учёт коллекций, перемещения и акты. Сверка карточек при переходе с КАМИС и подготовка к Госкаталогу.">
+<meta property="og:description" content="Хранители ведут каталог коллекций, оформляют акты и следят за возвратами с выставок. По номеру предмета видно, где он и кто за него отвечает.">
 <meta property="og:image" content="https://kazan-project-manufactory.ru/projects/museum/record.webp">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon-light.svg" media="(prefers-color-scheme: light)">
@@ -31,6 +31,13 @@
 .opening p,.afterword>p { font-size:clamp(18px,1.6vw,26px); line-height:1.4; max-width:48%; }
 @media(min-width:1051px){.portfolio article h1 { font-size:min(5.5vw,82px); }}
 .opening p { padding-bottom:.2em; }
+.product { align-items:start; }
+.product > div { max-width:50%; }
+.product p { max-width:100%; }
+.product .offer,.chapter p { font-size:clamp(17px,1.32vw,21px); line-height:1.48; color:#42425a; }
+.offer { margin-top:16px; }
+.chapter { display:grid; grid-template-columns:1fr 1.45fr; align-items:center; gap:5%; background:var(--paper); border-radius:22px; padding:clamp(24px,3vw,50px); }
+.portfolio .chapter + figure { border-top:0; }
 .shelf,.uses { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
 .museum { --paper:#ccd7fb; }
 .library { --paper:#efdbc4; }
@@ -75,6 +82,8 @@ html:has(.viewer:popover-open) { overflow:hidden; }
 }
 .afterword { border-top:1px solid #dcdce2; padding-block:44px; }
 .afterword>p { margin-top:18px; max-width:46em; }
+.afterword .project-contact { font-size:clamp(16px,1.35vw,21px); }
+.project-contact a { display:inline-block; max-width:100%; padding-block:10px; color:var(--accent); overflow-wrap:anywhere; text-decoration:underline; text-underline-offset:4px; }
 .uses { margin-top:36px; gap:36px; }
 .uses h3 { font-weight:500; font-size:23px; margin-bottom:10px; }
 .back { display:inline-block; padding:12px 0; color:var(--accent); font-weight:500; font-size:18px; }
@@ -88,7 +97,8 @@ html:has(.viewer:popover-open) { overflow:hidden; }
  .opening { align-items:start; flex-direction:column; }
  .opening p { max-width:36em; }
  .portfolio figure { grid-template-columns:1fr; gap:24px; }
- figure .print,.phones { grid-row:1; }
+ .product > div { max-width:42em; }
+ .chapter { grid-template-columns:1fr; gap:16px; }
  figcaption { max-width:42em; }
 }
 @media(max-width:700px){
@@ -96,6 +106,10 @@ html:has(.viewer:popover-open) { overflow:hidden; }
  .portfolio h1 { font-size:clamp(33px,9vw,60px); }
  .work { display:flex; }
  .opening { padding-block:32px; }
+ .product { gap:14px; padding-block:26px; }
+ .product .offer { margin-top:8px; font-size:16px; }
+ .portfolio figure { padding-block:28px; gap:18px; }
+ .portfolio figcaption h2 { margin:10px 0; font-size:clamp(24px,6.5vw,30px); }
  .opening br { display:none; }
  .summary p,figcaption p { font-size:16px; }
  .print img { border-radius:4px; }
@@ -115,141 +129,98 @@ html:has(.viewer:popover-open) { overflow:hidden; }
 <main class="wrap">
   
 <article class="museum">
-  <div class="opening">
+  <div class="opening product">
     <h1>Музейная система</h1>
-    <p>Где сейчас предмет, когда его передали и по какому акту? Хранитель находит ответы по инвентарному номеру. При переходе с КАМИС он может сверить спорные поля с исходной записью.</p>
+    <div>
+      <p>Программа для учёта музейных фондов. Хранители ведут каталог, оформляют акты и следят за возвратами с выставок. По номеру предмета видно, где он и кто за него отвечает.</p>
+      <p class="offer">В КПМ можно заказать систему под ваши формы актов и порядок передачи предметов между отделами.</p>
+    </div>
   </div>
+  
   
   <figure>
     <figcaption>
-      <span class="category">01 / Учёт фондов</span>
-      <h2>Что видно в карточке вазы</h2>
-      <p>Ваза К-184 находится в хранилище № 1. Рядом с фотографией видны акт и расхождение в размерах. Хранитель может сразу открыть исходную запись и сверить высоту.</p>
+      <span class="category">Карточка предмета</span>
+      <h2>Как найти предмет и акт</h2>
+      <p>Для выставки нужна ваза К-184. Хранитель находит её по номеру, сверяет фотографию и видит хранилище № 1 и акт № 81.</p>
     </figcaption>
     
-    <button type="button" class="print" popovertarget="view-record" aria-label="Рассмотреть экран «Что видно в карточке вазы»">
-      <img src="record.webp" alt="Что видно в карточке вазы" width="1440" height="960" >
+    <button type="button" class="print" popovertarget="view-record" aria-label="Рассмотреть экран «Как найти предмет и акт»">
+      <img src="record.webp" alt="Как найти предмет и акт" width="1440" height="960" >
     </button>
     
 
-<div id="view-record" class="viewer" popover role="dialog" aria-label="Что видно в карточке вазы">
+<div id="view-record" class="viewer" popover role="dialog" aria-label="Как найти предмет и акт">
   <button type="button" popovertarget="view-record" popovertargetaction="hide" aria-label="Закрыть" autofocus>
     <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
     </svg>
   </button>
-  <div class="pan"><img src="record.webp" alt="Что видно в карточке вазы" loading="lazy"></div>
+  <div class="pan"><img src="record.webp" alt="Как найти предмет и акт" loading="lazy"></div>
   <p class="pan-hint">Двигайте снимок влево и вправо</p>
 </div>
 
     
   </figure>
   
-  <figure>
-    <figcaption>
-      <span class="category">02 / Учёт фондов</span>
-      <h2>Что перенеслось из КАМИС</h2>
-      <p>В пробной партии шесть карточек, одна фотография и шесть связей с актами. Пять карточек прошли сверку. Из отчёта хранитель открывает шестую и видит, какое поле проверить.</p>
-    </figcaption>
-    
-    <button type="button" class="print" popovertarget="view-report" aria-label="Рассмотреть экран «Что перенеслось из КАМИС»">
-      <img src="report.webp" alt="Что перенеслось из КАМИС" width="1440" height="960" loading="lazy">
-    </button>
-    
-
-<div id="view-report" class="viewer" popover role="dialog" aria-label="Что перенеслось из КАМИС">
-  <button type="button" popovertarget="view-report" popovertargetaction="hide" aria-label="Закрыть" autofocus>
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-    </svg>
-  </button>
-  <div class="pan"><img src="report.webp" alt="Что перенеслось из КАМИС" loading="lazy"></div>
-  <p class="pan-hint">Двигайте снимок влево и вправо</p>
-</div>
-
-    
-  </figure>
   
   <figure>
     <figcaption>
-      <span class="category">03 / Учёт фондов</span>
-      <h2>Как найти ошибку в размерах</h2>
-      <p>Для проверки мы поменяли местами цифры в высоте вазы. В исходной записи 24 см, в новой — 42 см. Хранитель возвращает верное значение. Теперь все шесть карточек совпадают с источником.</p>
+      <span class="category">Перемещение</span>
+      <h2>Из хранилища на выставку</h2>
+      <p>Хранитель передаёт вазу на выставку «Волжская керамика». Когда он оформляет акт № 88, в карточке меняется место хранения. История прежних перемещений остаётся у предмета.</p>
     </figcaption>
     
-    <button type="button" class="print" popovertarget="view-migration" aria-label="Рассмотреть экран «Как найти ошибку в размерах»">
-      <img src="migration.webp" alt="Как найти ошибку в размерах" width="1440" height="960" loading="lazy">
+    <button type="button" class="print" popovertarget="view-movement" aria-label="Рассмотреть экран «Из хранилища на выставку»">
+      <img src="movement.webp" alt="Из хранилища на выставку" width="1440" height="960" loading="lazy">
     </button>
     
 
-<div id="view-migration" class="viewer" popover role="dialog" aria-label="Как найти ошибку в размерах">
-  <button type="button" popovertarget="view-migration" popovertargetaction="hide" aria-label="Закрыть" autofocus>
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-    </svg>
-  </button>
-  <div class="pan"><img src="migration.webp" alt="Как найти ошибку в размерах" loading="lazy"></div>
-  <p class="pan-hint">Двигайте снимок влево и вправо</p>
-</div>
-
-    
-  </figure>
-  
-  <figure>
-    <figcaption>
-      <span class="category">04 / Учёт фондов</span>
-      <h2>От хранилища до выставки</h2>
-      <p>Вазу К-184 передают на выставку «Волжская керамика». Новое место появляется в карточке, а акт № 88 остаётся в истории.</p>
-    </figcaption>
-    
-    <button type="button" class="print" popovertarget="view-movement" aria-label="Рассмотреть экран «От хранилища до выставки»">
-      <img src="movement.webp" alt="От хранилища до выставки" width="1440" height="960" loading="lazy">
-    </button>
-    
-
-<div id="view-movement" class="viewer" popover role="dialog" aria-label="От хранилища до выставки">
+<div id="view-movement" class="viewer" popover role="dialog" aria-label="Из хранилища на выставку">
   <button type="button" popovertarget="view-movement" popovertargetaction="hide" aria-label="Закрыть" autofocus>
     <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
     </svg>
   </button>
-  <div class="pan"><img src="movement.webp" alt="От хранилища до выставки" loading="lazy"></div>
+  <div class="pan"><img src="movement.webp" alt="Из хранилища на выставку" loading="lazy"></div>
   <p class="pan-hint">Двигайте снимок влево и вправо</p>
 </div>
 
     
   </figure>
   
+  
   <figure>
     <figcaption>
-      <span class="category">05 / Учёт фондов</span>
-      <h2>С выставки вернули 28 предметов из 30</h2>
-      <p>С другой выставки, «Форма и цвет», хранитель принимает партию по акту № 89. У двух оставшихся ваз видны зал, срок возврата и ответственный. Когда коллега примет ещё одну вазу, в списке останется только вторая.</p>
+      <span class="category">Возврат по частям</span>
+      <h2>Что осталось в зале после возврата</h2>
+      <p>С выставки «Форма и цвет» вернули 28 предметов из 30. Хранитель отмечает их в акте возврата № 89. Для двух оставшихся ваз коллега видит зал, срок и ответственных.</p>
     </figcaption>
     
-    <button type="button" class="print" popovertarget="view-returns" aria-label="Рассмотреть экран «С выставки вернули 28 предметов из 30»">
-      <img src="returns.webp" alt="С выставки вернули 28 предметов из 30" width="1440" height="960" loading="lazy">
+    <button type="button" class="print" popovertarget="view-returns" aria-label="Рассмотреть экран «Что осталось в зале после возврата»">
+      <img src="returns.webp" alt="Что осталось в зале после возврата" width="1440" height="960" loading="lazy">
     </button>
     
 
-<div id="view-returns" class="viewer" popover role="dialog" aria-label="С выставки вернули 28 предметов из 30">
+<div id="view-returns" class="viewer" popover role="dialog" aria-label="Что осталось в зале после возврата">
   <button type="button" popovertarget="view-returns" popovertargetaction="hide" aria-label="Закрыть" autofocus>
     <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
     </svg>
   </button>
-  <div class="pan"><img src="returns.webp" alt="С выставки вернули 28 предметов из 30" loading="lazy"></div>
+  <div class="pan"><img src="returns.webp" alt="Что осталось в зале после возврата" loading="lazy"></div>
   <p class="pan-hint">Двигайте снимок влево и вправо</p>
 </div>
 
     
   </figure>
   
+  
   <figure>
     <figcaption>
-      <span class="category">06 / Учёт фондов</span>
-      <h2>Сверка в зале с телефона</h2>
-      <p>Хранитель выбирает керамику и выставочный зал. Достаточно ввести три цифры с этикетки, чтобы найти вазу В-302 и открыть её карточку прямо у витрины.</p>
+      <span class="category">Работа в зале</span>
+      <h2>Сверка у витрины с телефона</h2>
+      <p>Хранитель нашёл одну из двух ваз. Он выбирает выставочный зал и вводит три цифры с этикетки. В карточке В-302 можно проверить ответственного и начать возврат именно этой вазы.</p>
     </figcaption>
     
     <div class="phones">
@@ -293,10 +264,68 @@ html:has(.viewer:popover-open) { overflow:hidden; }
   </figure>
   
   
-  <section class="afterword">
-    <h2>Как проверить переход на своём фонде</h2>
-    <p>Начинаем с копии одной коллекции. Сравниваем число карточек, фотографий и связей с актами до и после переноса. Отдельно считаем, сколько записей потребовало ручной проверки. Для Госкаталога система проверяет заполнение полей. Приём выгрузки проверяем отдельно на стороне Госкаталога.</p>
+  <section class="chapter">
+    <h2>Если музей переходит с КАМИС</h2>
+    <p>Можно начать со сверки на копии одной коллекции. Музей продолжает работать в КАМИС. Если нужно вести учёт в двух системах, отдельно проверим возможность обмена данными без повторного ввода.</p>
+  </section>
+  
+  <figure>
+    <figcaption>
+      <span class="category">Отчёт о переносе</span>
+      <h2>Какие записи требуют проверки</h2>
+      <p>В примере перенесли шесть карточек, одну фотографию и шесть связей с актами. Пять карточек совпали с исходными. Из отчёта можно сразу открыть шестую и увидеть расхождение.</p>
+    </figcaption>
     
+    <button type="button" class="print" popovertarget="view-report" aria-label="Рассмотреть экран «Какие записи требуют проверки»">
+      <img src="report.webp" alt="Какие записи требуют проверки" width="1440" height="960" loading="lazy">
+    </button>
+    
+
+<div id="view-report" class="viewer" popover role="dialog" aria-label="Какие записи требуют проверки">
+  <button type="button" popovertarget="view-report" popovertargetaction="hide" aria-label="Закрыть" autofocus>
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="pan"><img src="report.webp" alt="Какие записи требуют проверки" loading="lazy"></div>
+  <p class="pan-hint">Двигайте снимок влево и вправо</p>
+</div>
+
+    
+  </figure>
+  
+  
+  <figure>
+    <figcaption>
+      <span class="category">Сверка с оригиналом</span>
+      <h2>Как заметить ошибку в одном поле</h2>
+      <p>В карточке вазы К-184 указано 42 см, а в КАМИС — 24 см. Для примера мы переставили цифры. Хранитель выбирает верную высоту и подтверждает перенос. Теперь все шесть карточек совпадают.</p>
+    </figcaption>
+    
+    <button type="button" class="print" popovertarget="view-migration" aria-label="Рассмотреть экран «Как заметить ошибку в одном поле»">
+      <img src="migration.webp" alt="Как заметить ошибку в одном поле" width="1440" height="960" loading="lazy">
+    </button>
+    
+
+<div id="view-migration" class="viewer" popover role="dialog" aria-label="Как заметить ошибку в одном поле">
+  <button type="button" popovertarget="view-migration" popovertargetaction="hide" aria-label="Закрыть" autofocus>
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="pan"><img src="migration.webp" alt="Как заметить ошибку в одном поле" loading="lazy"></div>
+  <p class="pan-hint">Двигайте снимок влево и вправо</p>
+</div>
+
+    
+  </figure>
+  
+  
+  <section class="afterword">
+    <h2>Как проверить систему на своей коллекции</h2>
+    <p>Выберите знакомый хранителю предмет и один акт. На встрече пройдём путь от выдачи на выставку до возврата. Составим список полей и документов, которые нужно адаптировать для вашего музея.</p>
+    <p>Если нужна передача данных в Госкаталог, отдельно проверим заполнение полей и приём выгрузки на его стороне.</p>
+    <p class="project-contact">Чтобы договориться о показе, напишите нам.<br><a href="mailto:alex@kazan-project-manufactory.ru">alex@kazan-project-manufactory.ru</a></p>
   </section>
   <a class="back" href="/projects/">← Все проекты</a>
 </article>

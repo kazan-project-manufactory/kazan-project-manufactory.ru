@@ -31,6 +31,13 @@
 .opening p,.afterword>p { font-size:clamp(18px,1.6vw,26px); line-height:1.4; max-width:48%; }
 @media(min-width:1051px){.portfolio article h1 { font-size:min(5.5vw,82px); }}
 .opening p { padding-bottom:.2em; }
+.product { align-items:start; }
+.product > div { max-width:50%; }
+.product p { max-width:100%; }
+.product .offer,.chapter p { font-size:clamp(17px,1.32vw,21px); line-height:1.48; color:#42425a; }
+.offer { margin-top:16px; }
+.chapter { display:grid; grid-template-columns:1fr 1.45fr; align-items:center; gap:5%; background:var(--paper); border-radius:22px; padding:clamp(24px,3vw,50px); }
+.portfolio .chapter + figure { border-top:0; }
 .shelf,.uses { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
 .museum { --paper:#ccd7fb; }
 .library { --paper:#efdbc4; }
@@ -75,6 +82,8 @@ html:has(.viewer:popover-open) { overflow:hidden; }
 }
 .afterword { border-top:1px solid #dcdce2; padding-block:44px; }
 .afterword>p { margin-top:18px; max-width:46em; }
+.afterword .project-contact { font-size:clamp(16px,1.35vw,21px); }
+.project-contact a { display:inline-block; max-width:100%; padding-block:10px; color:var(--accent); overflow-wrap:anywhere; text-decoration:underline; text-underline-offset:4px; }
 .uses { margin-top:36px; gap:36px; }
 .uses h3 { font-weight:500; font-size:23px; margin-bottom:10px; }
 .back { display:inline-block; padding:12px 0; color:var(--accent); font-weight:500; font-size:18px; }
@@ -88,7 +97,8 @@ html:has(.viewer:popover-open) { overflow:hidden; }
  .opening { align-items:start; flex-direction:column; }
  .opening p { max-width:36em; }
  .portfolio figure { grid-template-columns:1fr; gap:24px; }
- figure .print,.phones { grid-row:1; }
+ .product > div { max-width:42em; }
+ .chapter { grid-template-columns:1fr; gap:16px; }
  figcaption { max-width:42em; }
 }
 @media(max-width:700px){
@@ -96,6 +106,10 @@ html:has(.viewer:popover-open) { overflow:hidden; }
  .portfolio h1 { font-size:clamp(33px,9vw,60px); }
  .work { display:flex; }
  .opening { padding-block:32px; }
+ .product { gap:14px; padding-block:26px; }
+ .product .offer { margin-top:8px; font-size:16px; }
+ .portfolio figure { padding-block:28px; gap:18px; }
+ .portfolio figcaption h2 { margin:10px 0; font-size:clamp(24px,6.5vw,30px); }
  .opening br { display:none; }
  .summary p,figcaption p { font-size:16px; }
  .print img { border-radius:4px; }
@@ -117,7 +131,7 @@ html:has(.viewer:popover-open) { overflow:hidden; }
   
 <div class="opening">
   <h1>Проекты</h1>
-  <p>Системы для музеев, библиотек <br>и тех, кто работает с документами</p>
+  <p>Разрабатываем системы для музеев, библиотек и архивов. Каждую можно заказать в Мануфактуре и адаптировать под работу вашей команды.</p>
 </div>
 <div class="shelf">
   
@@ -131,7 +145,7 @@ html:has(.viewer:popover-open) { overflow:hidden; }
           <path d="M3 14h21m-9-9 9 9-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </h2>
-      <p>Учёт коллекций, перемещения и акты. Сверка карточек при переходе с КАМИС и подготовка к Госкаталогу.</p>
+      <p>Хранители ведут каталог коллекций, оформляют акты и следят за возвратами с выставок. По номеру предмета видно, где он и кто за него отвечает.</p>
     </div>
   </a>
   
@@ -145,21 +159,21 @@ html:has(.viewer:popover-open) { overflow:hidden; }
           <path d="M3 14h21m-9-9 9 9-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </h2>
-      <p>Единый каталог для филиалов, комплектование и выдача книг. При переходе с ИРБИС64 библиотекарь проверяет дубли, экземпляры и открытые выдачи.</p>
+      <p>Один каталог для всех филиалов. Библиотекарь видит, где есть свободная книга, кому её отложили и когда ждать возврата.</p>
     </div>
   </a>
   
   <a class="work archive" href="/projects/archive/" aria-labelledby="title-archive">
     <div class="print"><img src="/projects/archive/answer.webp" alt="" width="1440" height="960"></div>
     <div class="summary">
-      <span class="category">Поиск с ИИ</span>
+      <span class="category">Поиск по документам</span>
       <h2 id="title-archive">
         Фототека
         <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none">
           <path d="M3 14h21m-9-9 9 9-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </h2>
-      <p>Поиск с ИИ по фотографиям текстов. Система связывает людей, места и события и показывает, на чём основан ответ.</p>
+      <p>Исследователь задаёт вопрос о человеке, месте или событии. ИИ ищет ответ на снимках документов и указывает точные строки.</p>
     </div>
   </a>
   

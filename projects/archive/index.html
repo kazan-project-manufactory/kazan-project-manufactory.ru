@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Фототека — Казанская Проектная Мануфактура</title>
-<meta name="description" content="Поиск с ИИ по фотографиям текстов. Система связывает людей, места и события и показывает, на чём основан ответ.">
+<meta name="description" content="Исследователь задаёт вопрос о человеке, месте или событии. ИИ ищет ответ на снимках документов и указывает точные строки.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Фототека">
-<meta property="og:description" content="Поиск с ИИ по фотографиям текстов. Система связывает людей, места и события и показывает, на чём основан ответ.">
+<meta property="og:description" content="Исследователь задаёт вопрос о человеке, месте или событии. ИИ ищет ответ на снимках документов и указывает точные строки.">
 <meta property="og:image" content="https://kazan-project-manufactory.ru/projects/archive/answer.webp">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon-light.svg" media="(prefers-color-scheme: light)">
@@ -31,6 +31,13 @@
 .opening p,.afterword>p { font-size:clamp(18px,1.6vw,26px); line-height:1.4; max-width:48%; }
 @media(min-width:1051px){.portfolio article h1 { font-size:min(5.5vw,82px); }}
 .opening p { padding-bottom:.2em; }
+.product { align-items:start; }
+.product > div { max-width:50%; }
+.product p { max-width:100%; }
+.product .offer,.chapter p { font-size:clamp(17px,1.32vw,21px); line-height:1.48; color:#42425a; }
+.offer { margin-top:16px; }
+.chapter { display:grid; grid-template-columns:1fr 1.45fr; align-items:center; gap:5%; background:var(--paper); border-radius:22px; padding:clamp(24px,3vw,50px); }
+.portfolio .chapter + figure { border-top:0; }
 .shelf,.uses { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
 .museum { --paper:#ccd7fb; }
 .library { --paper:#efdbc4; }
@@ -75,6 +82,8 @@ html:has(.viewer:popover-open) { overflow:hidden; }
 }
 .afterword { border-top:1px solid #dcdce2; padding-block:44px; }
 .afterword>p { margin-top:18px; max-width:46em; }
+.afterword .project-contact { font-size:clamp(16px,1.35vw,21px); }
+.project-contact a { display:inline-block; max-width:100%; padding-block:10px; color:var(--accent); overflow-wrap:anywhere; text-decoration:underline; text-underline-offset:4px; }
 .uses { margin-top:36px; gap:36px; }
 .uses h3 { font-weight:500; font-size:23px; margin-bottom:10px; }
 .back { display:inline-block; padding:12px 0; color:var(--accent); font-weight:500; font-size:18px; }
@@ -88,7 +97,8 @@ html:has(.viewer:popover-open) { overflow:hidden; }
  .opening { align-items:start; flex-direction:column; }
  .opening p { max-width:36em; }
  .portfolio figure { grid-template-columns:1fr; gap:24px; }
- figure .print,.phones { grid-row:1; }
+ .product > div { max-width:42em; }
+ .chapter { grid-template-columns:1fr; gap:16px; }
  figcaption { max-width:42em; }
 }
 @media(max-width:700px){
@@ -96,6 +106,10 @@ html:has(.viewer:popover-open) { overflow:hidden; }
  .portfolio h1 { font-size:clamp(33px,9vw,60px); }
  .work { display:flex; }
  .opening { padding-block:32px; }
+ .product { gap:14px; padding-block:26px; }
+ .product .offer { margin-top:8px; font-size:16px; }
+ .portfolio figure { padding-block:28px; gap:18px; }
+ .portfolio figcaption h2 { margin:10px 0; font-size:clamp(24px,6.5vw,30px); }
  .opening br { display:none; }
  .summary p,figcaption p { font-size:16px; }
  .print img { border-radius:4px; }
@@ -115,39 +129,44 @@ html:has(.viewer:popover-open) { overflow:hidden; }
 <main class="wrap">
   
 <article class="archive">
-  <div class="opening">
+  <div class="opening product">
     <h1>Фототека</h1>
-    <p>Кто участвовал в экспедиции и где она проходила? В ведомости есть имена, в маршрутном листе — названия мест. Фототека связывает сведения из разных документов и показывает источник каждого факта.</p>
+    <div>
+      <p>Поиск по снимкам документов для архивов и редакций. «Фототека» распознаёт текст и связывает людей, места и события. На вопрос исследователя ИИ отвечает со ссылками на точные строки оригиналов.</p>
+      <p class="offer">Настроим «Фототеку» под ваши документы. Например, для редакции свяжем имена героев с публикациями и датами выпусков.</p>
+    </div>
   </div>
+  
   
   <figure>
     <figcaption>
-      <span class="category">01 / Поиск с ИИ</span>
-      <h2>Ответ со ссылками на источники</h2>
-      <p>В этом сценарии ИИ-агенты ищут упоминания, сверяют связи и собирают ответ. Когда исследователь выбирает дату, рядом подсвечивается строка маршрутного листа.</p>
+      <span class="category">Поиск по архиву</span>
+      <h2>Участники и маршрут экспедиции</h2>
+      <p>Кто ходил в экспедицию «Северный склон» и где был отряд 16 июля? ИИ-агенты находят имена в ведомости, а место в маршрутном листе. Нужная строка подсвечена на снимке.</p>
     </figcaption>
     
-    <button type="button" class="print" popovertarget="view-answer" aria-label="Рассмотреть экран «Ответ со ссылками на источники»">
-      <img src="answer.webp" alt="Ответ со ссылками на источники" width="1440" height="960" >
+    <button type="button" class="print" popovertarget="view-answer" aria-label="Рассмотреть экран «Участники и маршрут экспедиции»">
+      <img src="answer.webp" alt="Участники и маршрут экспедиции" width="1440" height="960" >
     </button>
     
 
-<div id="view-answer" class="viewer" popover role="dialog" aria-label="Ответ со ссылками на источники">
+<div id="view-answer" class="viewer" popover role="dialog" aria-label="Участники и маршрут экспедиции">
   <button type="button" popovertarget="view-answer" popovertargetaction="hide" aria-label="Закрыть" autofocus>
     <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
     </svg>
   </button>
-  <div class="pan"><img src="answer.webp" alt="Ответ со ссылками на источники" loading="lazy"></div>
+  <div class="pan"><img src="answer.webp" alt="Участники и маршрут экспедиции" loading="lazy"></div>
   <p class="pan-hint">Двигайте снимок влево и вправо</p>
 </div>
 
     
   </figure>
   
+  
   <figure>
     <figcaption>
-      <span class="category">02 / Поиск с ИИ</span>
+      <span class="category">Распознавание текста</span>
       <h2>От фотографии к тексту</h2>
       <p>В дневнике написано «озеро Тихое». При распознавании получилось «Тихос». Исследователь сверяет название по снимку. После исправления дневник и маршрутный лист связывает одно место.</p>
     </figcaption>
@@ -170,9 +189,10 @@ html:has(.viewer:popover-open) { overflow:hidden; }
     
   </figure>
   
+  
   <figure>
     <figcaption>
-      <span class="category">03 / Поиск с ИИ</span>
+      <span class="category">Связи между документами</span>
       <h2>Человек или тёзка?</h2>
       <p>В ведомости Вера Лесина указана как геолог. В дневнике есть запись о том, что она взяла пробу воды. Если это разные люди, исследователь разделяет карточки. У каждой остаётся ссылка на свою строку.</p>
     </figcaption>
@@ -195,9 +215,15 @@ html:has(.viewer:popover-open) { overflow:hidden; }
     
   </figure>
   
+  
+  <section class="chapter">
+    <h2>Когда источников недостаточно</h2>
+    <p>Одного совпадения по дате бывает мало. Посмотрим, как меняется ответ, когда к трём документам экспедиции добавляют четвёртый.</p>
+  </section>
+  
   <figure>
     <figcaption>
-      <span class="category">04 / Поиск с ИИ</span>
+      <span class="category">Неполные данные</span>
       <h2>Где Вера Лесина взяла пробу воды?</h2>
       <p>В дневнике есть дата и номер пробы. В маршрутном листе указана стоянка у озера. Этого мало, чтобы установить место отбора. Пока нет подтверждения, в таблице останется пустое поле.</p>
     </figcaption>
@@ -220,9 +246,10 @@ html:has(.viewer:popover-open) { overflow:hidden; }
     
   </figure>
   
+  
   <figure>
     <figcaption>
-      <span class="category">05 / Поиск с ИИ</span>
+      <span class="category">Подтверждение по двум документам</span>
       <h2>Ответ нашёлся в журнале проб</h2>
       <p>В журнале совпали дата и номер пробы. Теперь известно, что Вера взяла воду в ручье у озера. Исследователь копирует в таблицу готовую строку с названиями документов и номерами строк.</p>
     </figcaption>
@@ -245,9 +272,10 @@ html:has(.viewer:popover-open) { overflow:hidden; }
     
   </figure>
   
+  
   <figure>
     <figcaption>
-      <span class="category">06 / Поиск с ИИ</span>
+      <span class="category">Работа вне архива</span>
       <h2>Проверка источника с телефона</h2>
       <p>Цифра рядом с ответом ведёт к нужной строке. В третьей строке журнала видно, где взяли пробу № 17. Соседняя запись про родник относится к другой пробе.</p>
     </figcaption>
@@ -294,18 +322,17 @@ html:has(.viewer:popover-open) { overflow:hidden; }
   
   
   <section class="afterword">
-    <h2>Как оценить точность на своём архиве</h2>
-    <p>На пробной подборке сверяем результат с ручной разметкой. Для печатных, выцветших и рукописных страниц отдельно считаем пропущенные имена, ложные совпадения и время проверки. В примере показан поиск по четырём условным документам.</p>
-  </section>
-  
-  <section class="afterword">
     <h2>Где ещё пригодится такой поиск</h2>
-    <p>У каждой коллекции свои категории. В экспедиции это люди и маршруты, на заводе — оборудование и ремонты.</p>
-    
     <div class="uses">
       <div><h3>Научные экспедиции</h3><p>По дневникам и журналам проб исследователь выясняет, кто собрал образец и в какой точке маршрута.</p></div><div><h3>Редакции</h3><p>Журналист находит первое упоминание события в подшивке газет и проверяет цитату по снимку полосы.</p></div><div><h3>Производство</h3><p>Инженер связывает номер станка с актами осмотра и выясняет, когда и в каком цехе меняли узел.</p></div>
     </div>
+  </section>
+  
+  <section class="afterword">
+    <h2>Как оценить точность на своём архиве</h2>
+    <p>Для первой встречи достаточно описать документы и назвать пару вопросов с известными ответами. Согласуем, где можно обрабатывать снимки. На пробной подборке сравним результат с ручной разметкой и посчитаем пропуски, ложные совпадения и время проверки.</p>
     
+    <p class="project-contact">Чтобы договориться о показе, напишите нам.<br><a href="mailto:alex@kazan-project-manufactory.ru">alex@kazan-project-manufactory.ru</a></p>
   </section>
   <a class="back" href="/projects/">← Все проекты</a>
 </article>

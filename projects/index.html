@@ -18,13 +18,13 @@
 <style>
 .portfolio { background:#f8f8f6; }
 .portfolio .wrap { max-width:1540px; padding-inline:clamp(16px,4vw,72px); }
-.mast,.opening,.read { display:flex; align-items:center; justify-content:space-between; gap:18px; }
+.mast,.opening { display:flex; align-items:center; justify-content:space-between; gap:18px; }
 .mast { padding-block:28px; border-bottom:1px solid #dcdce2; font-weight:500; }
 .mast .logo svg > path,.mast .logo g path { fill:var(--accent); }
 .mast .logo svg { height:auto; }
 .mast .logo { height:auto; width:clamp(125px,14vw,178px); }
 .mast a:last-child:hover,.back:hover { color:var(--accent); }
-.mast span,.read span { font:400 1.4em/1 Arial,sans-serif; }
+.mast span { font:400 1.4em/1 Arial,sans-serif; }
 .opening { align-items:end; padding-block:clamp(44px,6vw,100px); }
 .portfolio h1,.portfolio h2 { font:400 clamp(30px,2.5vw,42px)/1.12 var(--font-display); letter-spacing:-.035em; }
 .portfolio h1 { font-size:clamp(54px,7.4vw,114px); line-height:1; max-width:55%; }
@@ -38,15 +38,18 @@
 .work { background:white; display:flex; flex-direction:column; border-radius:24px; overflow:hidden; }
 .print { display:block; padding:7%; background:var(--paper); overflow:hidden; }
 .print img { width:100%; height:auto; border-radius:8px; box-shadow:0 8px 24px #14142d22; transition:transform .28s; }
-.work:hover img { transform:scale(1.035); }
-.summary { padding:clamp(22px,2vw,36px); display:flex; flex-direction:column; flex:1; align-items:start; }
+.summary { padding:clamp(22px,2vw,36px); container-type:inline-size; }
 .category { color:#57576e; text-transform:uppercase; font-size:13px; letter-spacing:.08em; font-weight:500; }
 .work h2,figcaption h2 { margin:16px 0; text-wrap:balance; }
-.work h2 { font-size:clamp(24px,2.15vw,36px); }
+.portfolio .work h2 { display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:clamp(20px,7.7cqw,34px); }
+.work h2 svg { flex:none; width:1em; height:1em; color:var(--accent); }
+.work:is(:hover,:focus-visible) h2 { color:var(--accent); }
+@media(prefers-reduced-motion:no-preference) {
+ .work h2 svg { transition:transform .2s; }
+ .work:is(:hover,:focus-visible) h2 svg { transform:translateX(4px); }
+ .work:hover img { transform:scale(1.035); }
+}
 .summary p,figcaption p,.uses p { font-size:clamp(17px,1.32vw,21px); line-height:1.48; color:#42425a; }
-.read,.back { color:var(--accent); font-weight:500; font-size:18px; }
-.read { margin-top:auto; padding-top:32px; gap:10px; }
-.work:hover .read,.read:hover { text-decoration:underline; text-underline-offset:5px; }
 .portfolio figure { margin:0; display:grid; grid-template-columns:1fr 2.2fr; align-items:center; gap:5%; border-top:1px solid #dcdce2; padding-block:clamp(36px,4vw,70px); }
 figure button { border:0; padding:0; background:none; min-width:0; }
 figure button[popovertarget] { cursor:zoom-in; }
@@ -74,7 +77,7 @@ html:has(.viewer:popover-open) { overflow:hidden; }
 .afterword>p { margin-top:18px; max-width:46em; }
 .uses { margin-top:36px; gap:36px; }
 .uses h3 { font-weight:500; font-size:23px; margin-bottom:10px; }
-.back { display:inline-block; padding:12px 0; }
+.back { display:inline-block; padding:12px 0; color:var(--accent); font-weight:500; font-size:18px; }
 .portfolio .footer { margin-top:clamp(64px,8vw,130px); }
 .portfolio :is(a,figure > button,.phones > button):focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
 @media(max-width:1050px){
@@ -87,7 +90,6 @@ html:has(.viewer:popover-open) { overflow:hidden; }
  .portfolio figure { grid-template-columns:1fr; gap:24px; }
  figure .print,.phones { grid-row:1; }
  figcaption { max-width:42em; }
- .read { padding-top:18px; }
 }
 @media(max-width:700px){
  .mast { padding-block:18px; font-size:14px; gap:8px; }
@@ -119,33 +121,45 @@ html:has(.viewer:popover-open) { overflow:hidden; }
 </div>
 <div class="shelf">
   
-  <a class="work museum" href="/projects/museum/">
+  <a class="work museum" href="/projects/museum/" aria-labelledby="title-museum">
     <div class="print"><img src="/projects/museum/record.webp" alt="" width="1440" height="960"></div>
     <div class="summary">
       <span class="category">Учёт фондов</span>
-      <h2>Музейная система</h2>
+      <h2 id="title-museum">
+        Музейная система
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M3 14h21m-9-9 9 9-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </h2>
       <p>Учёт коллекций, перемещения и акты. Сверка карточек при переходе с КАМИС и подготовка к Госкаталогу.</p>
-      <span class="read">О проекте <span aria-hidden="true">↗</span></span>
     </div>
   </a>
   
-  <a class="work library" href="/projects/library/">
+  <a class="work library" href="/projects/library/" aria-labelledby="title-library">
     <div class="print"><img src="/projects/library/catalog.webp" alt="" width="1440" height="960"></div>
     <div class="summary">
       <span class="category">Библиотечная система</span>
-      <h2>Полка</h2>
+      <h2 id="title-library">
+        Полка
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M3 14h21m-9-9 9 9-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </h2>
       <p>Единый каталог для филиалов, комплектование и выдача книг. При переходе с ИРБИС64 библиотекарь проверяет дубли, экземпляры и открытые выдачи.</p>
-      <span class="read">О проекте <span aria-hidden="true">↗</span></span>
     </div>
   </a>
   
-  <a class="work archive" href="/projects/archive/">
+  <a class="work archive" href="/projects/archive/" aria-labelledby="title-archive">
     <div class="print"><img src="/projects/archive/answer.webp" alt="" width="1440" height="960"></div>
     <div class="summary">
       <span class="category">Поиск с ИИ</span>
-      <h2>Фототека</h2>
+      <h2 id="title-archive">
+        Фототека
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M3 14h21m-9-9 9 9-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </h2>
       <p>Поиск с ИИ по фотографиям текстов. Система связывает людей, места и события и показывает, на чём основан ответ.</p>
-      <span class="read">О проекте <span aria-hidden="true">↗</span></span>
     </div>
   </a>
   

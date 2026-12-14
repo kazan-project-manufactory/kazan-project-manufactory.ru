@@ -14,6 +14,54 @@
 <link rel="icon" type="image/svg+xml" href="/assets/favicon-dark.svg" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="/assets/icon-192.png">
 <link rel="stylesheet" href="/styles.css">
+<style>
+.solutions-head { display:grid; grid-template-columns:1.1fr 1fr; align-items:center; gap:32px; margin-bottom:36px; }
+.solutions-head .h1 { text-wrap:balance; }
+.solutions-head p { font-size:clamp(18px,1.45vw,22px); line-height:1.45; }
+#solutions { padding-bottom:clamp(28px,4vw,64px); }
+.shelf { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.museum { --paper:#ccd7fb; --cover:#213f99; }
+.library { --paper:#efdbc4; --cover:#46273f; }
+.archive { --paper:#c1e1d6; --cover:#075650; }
+.portfolio .shelf { margin-bottom:clamp(36px,5vw,80px); }
+.work { --space:clamp(20px,2vw,32px); background:var(--cover); color:white; display:flex; flex-direction:column; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); }
+.work .print { margin-top:auto; background:none; padding:0 var(--space) var(--space); }
+.work .category { color:var(--paper); }
+
+.print { display:block; padding:7%; background:var(--paper); overflow:hidden; }
+.print img { width:100%; height:auto; border-radius:8px; box-shadow:0 8px 24px #14142d22; transition:transform .28s; }
+.summary { padding:var(--space); container-type:inline-size; }
+.category { color:#57576e; text-transform:uppercase; font-size:13px; letter-spacing:.08em; font-weight:500; }
+.work :is(h2,h3) { margin:16px 0; text-wrap:balance; }
+.shelf .work :is(h2,h3) { font:400 clamp(20px,7.4cqw,32px)/1.12 var(--font-display); letter-spacing:-.035em; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.work svg { flex:none; width:1em; height:1em; }
+.work:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+@media(prefers-reduced-motion:no-preference) {
+ .work svg { transition:transform .2s; }
+ .work:is(:hover,:focus-visible) svg { transform:translateX(4px); }
+ .work:hover img { transform:scale(1.035); }
+}
+.summary p { font-size:clamp(16px,1.28vw,20px); line-height:1.45; }
+@media(max-width:1050px){
+ .solutions-head { grid-template-columns:1fr; gap:16px; }
+ .shelf { grid-template-columns:1fr; }
+ .work { display:grid; grid-template-columns:1.2fr 1fr; align-items:center; }
+ .work .print { padding:var(--space) var(--space) var(--space) 0; margin-top:0; }
+ .print { display:grid; align-items:center; }
+}
+@media(max-width:700px){
+ .solutions-head { margin:0 10px 20px; gap:12px; }
+ .solutions-head p { font-size:16px; }
+ .shelf { gap:12px; }
+ .work { display:block; --space:18px; border-radius:20px; }
+ .work .print { display:none; }
+ .work :is(h2,h3) { margin:6px 0 8px; }
+ .work .category { font-size:12px; }
+ .summary p { font-size:16px; line-height:1.35; }
+ .print img { border-radius:4px; }
+}
+@media(prefers-reduced-motion:reduce){.print img { transition:none; }}
+</style>
 <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym( 98750987 ,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
 <noscript><div><img src="https://mc.yandex.ru/watch/98750987" style="position:absolute;left:-9999px" alt=""></div></noscript>
 </head>
@@ -29,7 +77,7 @@
 
       <nav class="nav">
         <a class="caps" href="#projects">Проекты</a>
-        <a class="caps" href="#ai">ИИ-решения</a>
+        <a class="caps" href="#solutions">Решения</a>
         <a class="btn btn--light" href="#form">Связаться</a>
       </nav>
     </div>
@@ -92,32 +140,72 @@
     </div>
   </section>
 
-  <section class="section section--ai" id="ai">
-    <div class="wrap ai">
-      <h2 class="h1">Искусственный интеллект для&nbsp;ваших нужд</h2>
-      <div class="ai__grid">
-        <div class="ai__col">
-          <div class="tile"><span class="tile__emoji">🎨</span><div class="tile__body"><p class="tile__title">Платформы для&nbsp;генерации контента</p><p>Нейросети для&nbsp;создания текста, изображений или&nbsp;музыки</p></div></div>
-          <div class="tile"><span class="tile__emoji">👾</span><div class="tile__body"><p class="tile__title">Чат-боты и&nbsp;голосовые ассистенты</p><p>Автоматизация общения с&nbsp;клиентами и&nbsp;сотрудниками</p></div></div>
-          <div class="tile"><span class="tile__emoji">📈</span><div class="tile__body"><p class="tile__title">Анализ данных и&nbsp;предсказательная аналитика</p><p>Автоматическая обработка данных, выявление закономерности и&nbsp;построение прогнозов</p></div></div>
-        </div>
-        <div class="ai__col">
-          <div class="tile"><span class="tile__emoji">📝</span><div class="tile__body"><p class="tile__title">Обучаемые системы под&nbsp;конкретные задачи</p><p>Решения, которые адаптируются к&nbsp;вашей предметной области на&nbsp;основе собственных данных</p></div></div>
-          <div class="tile"><span class="tile__emoji">👀</span><div class="tile__body"><p class="tile__title">Распознавание текста и&nbsp;изображений</p><p>Обработка документов, чеков, рукописного текста по&nbsp;фото</p></div></div>
-        </div>
+  
+  <section class="section" id="solutions" aria-labelledby="solutions-title">
+    <div class="wrap">
+      <div class="solutions-head" id="ai">
+        <h2 class="h1" id="solutions-title">Решения для учёта и&nbsp;поиска</h2>
+        <p>Адаптируем одну из трёх систем или добавим поиск с ИИ в вашу программу. Например, инженер сможет по номеру станка найти историю ремонтов и открыть нужный акт.</p>
       </div>
-      <div class="ai__cta">
-        <p class="lead">Не нашли нужного решения?<br>Напишите нам – разработаем под ваши задачи</p>
-        <a class="btn btn--dark" href="#form">Обсудить проект</a>
+      <div class="shelf">
+    
+    
+    <a class="work museum" href="/solutions/museum/" aria-labelledby="topic-museum title-museum">
+      <div class="summary">
+        <span class="category" id="topic-museum">Музеям</span>
+        <h3 id="title-museum">
+          Музейная система
+          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M3 14h21m-9-9 9 9-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </h3>
+        <p>Ведите учёт фондов. При возврате с выставки видно, какие предметы ещё в зале и кто за них отвечает.</p>
       </div>
+      <div class="print"><img src="/solutions/museum/record.webp" alt="" width="1440" height="960" loading="lazy"></div>
+    </a>
+    
+    
+    <a class="work library" href="/solutions/library/" aria-labelledby="topic-library title-library">
+      <div class="summary">
+        <span class="category" id="topic-library">Библиотекам</span>
+        <h3 id="title-library">
+          Полка
+          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M3 14h21m-9-9 9 9-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </h3>
+        <p>Найдите книгу в общем каталоге филиалов. Отложите её для читателя, и следующая смена увидит бронь.</p>
+      </div>
+      <div class="print"><img src="/solutions/library/catalog.webp" alt="" width="1440" height="960" loading="lazy"></div>
+    </a>
+    
+    
+    <a class="work archive" href="/solutions/archive/" aria-labelledby="topic-archive title-archive">
+      <div class="summary">
+        <span class="category" id="topic-archive">Архивам и редакциям</span>
+        <h3 id="title-archive">
+          Фототека
+          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M3 14h21m-9-9 9 9-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </h3>
+        <p>Задайте вопрос по снимкам документов. ИИ покажет строки, где нашёл ответ, или укажет, чего не хватает.</p>
+      </div>
+      <div class="print"><img src="/solutions/archive/answer.webp" alt="" width="1440" height="960" loading="lazy"></div>
+    </a>
+    
+  </div>
+  
     </div>
   </section>
+  
+
 
   <section class="section section--contact" id="form">
     <div class="wrap contact">
       <div class="contact__head">
-        <h2 class="h1">Всегда рады обсудить ваши задачи</h2>
-        <p class="lead">Свяжитесь с&nbsp;нами напрямую или&nbsp;заполните форму&nbsp;— ответим в&nbsp;течение рабочего дня</p>
+        <h2 class="h1">Что вы хотите автоматизировать?</h2>
+        <p class="lead">Напишите, какой программой вы пользуетесь и что делаете вручную. На встрече разберём один пример и предложим, с чего начать. Ответим в течение рабочего дня.</p>
       </div>
       <div class="contact__grid">
         <form class="panel form" id="lead-form">

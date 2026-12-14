@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Библиотечная система — Казанская Проектная Мануфактура</title>
-<meta name="description" content="Каталог, комплектование и выдача книг. При переходе с ИРБИС64 библиотекарь проверяет дубли, экземпляры и открытые выдачи.">
+<title>Полка — Казанская Проектная Мануфактура</title>
+<meta name="description" content="Единый каталог для филиалов, комплектование и выдача книг. При переходе с ИРБИС64 библиотекарь проверяет дубли, экземпляры и открытые выдачи.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Библиотечная система">
-<meta property="og:description" content="Каталог, комплектование и выдача книг. При переходе с ИРБИС64 библиотекарь проверяет дубли, экземпляры и открытые выдачи.">
+<meta property="og:title" content="Полка">
+<meta property="og:description" content="Единый каталог для филиалов, комплектование и выдача книг. При переходе с ИРБИС64 библиотекарь проверяет дубли, экземпляры и открытые выдачи.">
 <meta property="og:image" content="https://kazan-project-manufactory.ru/projects/library/catalog.webp">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon-light.svg" media="(prefers-color-scheme: light)">
@@ -38,7 +38,7 @@
 .work { background:white; display:flex; flex-direction:column; border-radius:24px; overflow:hidden; }
 .print { display:block; padding:7%; background:var(--paper); overflow:hidden; }
 .print img { width:100%; height:auto; border-radius:8px; box-shadow:0 8px 24px #14142d22; transition:transform .28s; }
-.work:hover img,figure .print:hover img { transform:scale(1.035); }
+.work:hover img { transform:scale(1.035); }
 .summary { padding:clamp(22px,2vw,36px); display:flex; flex-direction:column; flex:1; align-items:start; }
 .category { color:#57576e; text-transform:uppercase; font-size:13px; letter-spacing:.08em; font-weight:500; }
 .work h2,figcaption h2 { margin:16px 0; text-wrap:balance; }
@@ -48,20 +48,35 @@
 .read { margin-top:auto; padding-top:32px; gap:10px; }
 .work:hover .read,.read:hover { text-decoration:underline; text-underline-offset:5px; }
 .portfolio figure { margin:0; display:grid; grid-template-columns:1fr 2.2fr; align-items:center; gap:5%; border-top:1px solid #dcdce2; padding-block:clamp(36px,4vw,70px); }
-figure .print { border-radius:22px; cursor:zoom-in; padding:4.5%; }
+figure button { border:0; padding:0; background:none; min-width:0; }
+figure button[popovertarget] { cursor:zoom-in; }
+figure .print { border-radius:22px; padding:4.5%; }
 .phones { display:grid; grid-template-columns:repeat(2,minmax(0,280px)); gap:5%; justify-content:center; padding:5%; background:var(--paper); border-radius:22px; }
-.phones a { cursor:zoom-in; text-align:center; }
-.phones img { width:100%; height:auto; border-radius:clamp(10px,1.5vw,24px); box-shadow:0 8px 24px #14142d22; }
+.phones > button img { width:100%; height:auto; border-radius:clamp(10px,1.5vw,24px); box-shadow:0 8px 24px #14142d22; }
 .phones span { display:inline-block; margin-top:14px; font-size:clamp(14px,1.2vw,18px); font-weight:500; }
-.phones a:hover span { text-decoration:underline; }
-figcaption .read { width:fit-content; }
+.viewer { display:none; border:0; padding:0; background:transparent; overflow:visible; max-width:96vw; max-height:none; }
+.viewer:popover-open { display:block; }
+.viewer::backdrop { background:rgba(14,15,28,.9); backdrop-filter:blur(4px); }
+html:has(.viewer) { scrollbar-gutter:stable; }
+html:has(.viewer:popover-open) { overflow:hidden; }
+.viewer button[popovertarget] { display:grid; place-items:center; width:44px; height:44px; position:fixed; top:8px; right:8px; z-index:1; border-radius:50%; color:white; background:#252638; cursor:pointer; }
+.viewer button:is(:hover,:focus-visible) { background:var(--accent); outline:2px solid white; }
+.pan { border-radius:10px; overflow:auto; overscroll-behavior:contain; }
+.pan img { width:auto; max-width:96vw; max-height:min(90dvh,100dvh - 64px); }
+.portrait img { max-width:min(96vw,440px); }
+.pan-hint { display:none; }
+@media(max-width:850px) and (orientation:portrait){
+ .viewer:not(.portrait) .pan { scrollbar-width:none; }
+ .viewer:not(.portrait) .pan img { max-width:none; width:min(1050px,108dvh); max-height:none; }
+ .pan-hint { display:block; color:white; font-size:14px; text-align:center; margin-top:12px; }
+}
 .afterword { border-top:1px solid #dcdce2; padding-block:44px; }
 .afterword>p { margin-top:18px; max-width:46em; }
 .uses { margin-top:36px; gap:36px; }
 .uses h3 { font-weight:500; font-size:23px; margin-bottom:10px; }
 .back { display:inline-block; padding:12px 0; }
 .portfolio .footer { margin-top:clamp(64px,8vw,130px); }
-.portfolio a:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+.portfolio :is(a,figure > button,.phones > button):focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
 @media(max-width:1050px){
  .shelf,.uses { grid-template-columns:1fr; }
  .work { display:grid; grid-template-columns:1fr 1fr; }
@@ -99,95 +114,152 @@ figcaption .read { width:fit-content; }
   
 <article class="library">
   <div class="opening">
-    <h1>Библиотечная система</h1>
-    <p>«Полка» объединяет работу филиалов. В каталоге видно, какой экземпляр свободен, в каком филиале его искать и когда вернут остальные. При переходе с ИРБИС64 библиотекарь сверяет записи до их объединения.</p>
+    <h1>Полка</h1>
+    <p>Библиотечная система для сети филиалов. В каталоге видно, где взять свободный экземпляр и когда вернут остальные. При переходе с ИРБИС64 библиотекарь сверяет записи до их объединения.</p>
   </div>
   
   <figure>
     <figcaption>
-      <div>
-        <span class="category">01 / Каталог и выдача</span>
-        <h2>Какой экземпляр можно выдать сейчас</h2>
-        <p>У «Маяков Севера» четыре экземпляра. Два на руках, ещё два доступны на абонементе. Для выдачи библиотекарь выбирает нужный номер. Новые поступления добавляет к тому же изданию.</p>
-      </div>
-      <a class="read" href="catalog.webp">Увеличить <span aria-hidden="true">↗</span></a>
+      <span class="category">01 / Библиотечная система</span>
+      <h2>Какой экземпляр можно выдать сейчас</h2>
+      <p>У «Маяков Севера» четыре экземпляра. Два на руках, ещё два доступны на абонементе. Для выдачи библиотекарь выбирает нужный номер. Новые поступления добавляет к тому же изданию.</p>
     </figcaption>
     
-    <a href="catalog.webp" class="print" aria-label="Увеличить экран «Какой экземпляр можно выдать сейчас»">
+    <button type="button" class="print" popovertarget="view-catalog" aria-label="Рассмотреть экран «Какой экземпляр можно выдать сейчас»">
       <img src="catalog.webp" alt="Какой экземпляр можно выдать сейчас" width="1440" height="960" >
-    </a>
+    </button>
+    
+
+<div id="view-catalog" class="viewer" popover role="dialog" aria-label="Какой экземпляр можно выдать сейчас">
+  <button type="button" popovertarget="view-catalog" popovertargetaction="hide" aria-label="Закрыть" autofocus>
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="pan"><img src="catalog.webp" alt="Какой экземпляр можно выдать сейчас" loading="lazy"></div>
+  <p class="pan-hint">Двигайте снимок влево и вправо</p>
+</div>
+
     
   </figure>
   
   <figure>
     <figcaption>
-      <div>
-        <span class="category">02 / Каталог и выдача</span>
-        <h2>Переход с ИРБИС64</h2>
-        <p>В одной записи автор указан как В. Холмова, в другой — Вера Холмова. Библиотекарь сверяет год, издательство и объём. После объединения к четырём экземплярам добавятся ещё два. Библиотекарь может и оставить две записи, если это разные издания.</p>
-      </div>
-      <a class="read" href="migration.webp">Увеличить <span aria-hidden="true">↗</span></a>
+      <span class="category">02 / Библиотечная система</span>
+      <h2>Переход с ИРБИС64</h2>
+      <p>В одной записи автор указан как В. Холмова, в другой — Вера Холмова. Библиотекарь сверяет год, издательство и объём. После объединения к четырём экземплярам добавятся ещё два. Библиотекарь может и оставить две записи, если это разные издания.</p>
     </figcaption>
     
-    <a href="migration.webp" class="print" aria-label="Увеличить экран «Переход с ИРБИС64»">
+    <button type="button" class="print" popovertarget="view-migration" aria-label="Рассмотреть экран «Переход с ИРБИС64»">
       <img src="migration.webp" alt="Переход с ИРБИС64" width="1440" height="960" loading="lazy">
-    </a>
+    </button>
+    
+
+<div id="view-migration" class="viewer" popover role="dialog" aria-label="Переход с ИРБИС64">
+  <button type="button" popovertarget="view-migration" popovertargetaction="hide" aria-label="Закрыть" autofocus>
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="pan"><img src="migration.webp" alt="Переход с ИРБИС64" loading="lazy"></div>
+  <p class="pan-hint">Двигайте снимок влево и вправо</p>
+</div>
+
     
   </figure>
   
   <figure>
     <figcaption>
-      <div>
-        <span class="category">03 / Каталог и выдача</span>
-        <h2>Книга на руках в день перехода</h2>
-        <p>Экземпляр № 002718 выдали в филиале № 2 до переноса. В отчёте совпали все четыре поля — номер книги, филиал, билет ЧБ-1245 и срок возврата 20 декабря. Из отчёта можно открыть формуляр.</p>
-      </div>
-      <a class="read" href="transferred.webp">Увеличить <span aria-hidden="true">↗</span></a>
+      <span class="category">03 / Библиотечная система</span>
+      <h2>Книга на руках в день перехода</h2>
+      <p>Экземпляр № 002718 выдали в филиале № 2 до переноса. В отчёте совпали все четыре поля — номер книги, филиал, билет ЧБ-1245 и срок возврата 20 декабря. Из отчёта можно открыть формуляр.</p>
     </figcaption>
     
-    <a href="transferred.webp" class="print" aria-label="Увеличить экран «Книга на руках в день перехода»">
+    <button type="button" class="print" popovertarget="view-transferred" aria-label="Рассмотреть экран «Книга на руках в день перехода»">
       <img src="transferred.webp" alt="Книга на руках в день перехода" width="1440" height="960" loading="lazy">
-    </a>
+    </button>
+    
+
+<div id="view-transferred" class="viewer" popover role="dialog" aria-label="Книга на руках в день перехода">
+  <button type="button" popovertarget="view-transferred" popovertargetaction="hide" aria-label="Закрыть" autofocus>
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="pan"><img src="transferred.webp" alt="Книга на руках в день перехода" loading="lazy"></div>
+  <p class="pan-hint">Двигайте снимок влево и вправо</p>
+</div>
+
     
   </figure>
   
   <figure>
     <figcaption>
-      <div>
-        <span class="category">04 / Каталог и выдача</span>
-        <h2>Возврат в новой системе</h2>
-        <p>Виктор Лисов возвращает «Маяки Севера». Библиотекарь находит выдачу по билету и принимает книгу. Экземпляр № 002718 снова доступен в каталоге.</p>
-      </div>
-      <a class="read" href="reader.webp">Увеличить <span aria-hidden="true">↗</span></a>
+      <span class="category">04 / Библиотечная система</span>
+      <h2>Возврат в новой системе</h2>
+      <p>Виктор Лисов возвращает «Маяки Севера». Библиотекарь находит выдачу по билету и принимает книгу. Экземпляр № 002718 снова доступен в каталоге.</p>
     </figcaption>
     
-    <a href="reader.webp" class="print" aria-label="Увеличить экран «Возврат в новой системе»">
+    <button type="button" class="print" popovertarget="view-reader" aria-label="Рассмотреть экран «Возврат в новой системе»">
       <img src="reader.webp" alt="Возврат в новой системе" width="1440" height="960" loading="lazy">
-    </a>
+    </button>
+    
+
+<div id="view-reader" class="viewer" popover role="dialog" aria-label="Возврат в новой системе">
+  <button type="button" popovertarget="view-reader" popovertargetaction="hide" aria-label="Закрыть" autofocus>
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="pan"><img src="reader.webp" alt="Возврат в новой системе" loading="lazy"></div>
+  <p class="pan-hint">Двигайте снимок влево и вправо</p>
+</div>
+
     
   </figure>
   
   <figure>
     <figcaption>
-      <div>
-        <span class="category">05 / Каталог и выдача</span>
-        <h2>Бронь между сменами</h2>
-        <p>Библиотекарь откладывает книгу для Алисы Ветровой и после звонка отмечает, что предупредил её. Утром коллега видит на телефоне номер билета, филиал и срок хранения. До 16 декабря включительно книгу можно выдать только Алисе. Для другого читателя «Полка» подберёт свободный экземпляр.</p>
-      </div>
-      
+      <span class="category">05 / Библиотечная система</span>
+      <h2>Бронь между сменами</h2>
+      <p>Библиотекарь откладывает книгу для Алисы Ветровой и после звонка отмечает, что предупредил её. Утром коллега видит на телефоне номер билета, филиал и срок хранения. До 16 декабря включительно книгу можно выдать только Алисе. Для другого читателя «Полка» подберёт свободный экземпляр.</p>
     </figcaption>
     
     <div class="phones">
       
-      <a href="reserve.webp" aria-label="Увеличить экран «Бронь книги»">
+      <button type="button" popovertarget="view-reserve" aria-label="Рассмотреть экран «Бронь книги»">
         <img src="reserve.webp" width="390" height="844" alt="Бронь книги" loading="lazy">
-        <span>Бронь книги ↗</span>
-      </a>
+        <span>Бронь книги</span>
+      </button>
       
-      <a href="ready.webp" aria-label="Увеличить экран «Следующая смена»">
+
+<div id="view-reserve" class="viewer portrait" popover role="dialog" aria-label="Бронь книги">
+  <button type="button" popovertarget="view-reserve" popovertargetaction="hide" aria-label="Закрыть" autofocus>
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="pan"><img src="reserve.webp" alt="Бронь книги" loading="lazy"></div>
+  
+</div>
+
+      
+      <button type="button" popovertarget="view-ready" aria-label="Рассмотреть экран «Следующая смена»">
         <img src="ready.webp" width="390" height="844" alt="Следующая смена" loading="lazy">
-        <span>Следующая смена ↗</span>
-      </a>
+        <span>Следующая смена</span>
+      </button>
+      
+
+<div id="view-ready" class="viewer portrait" popover role="dialog" aria-label="Следующая смена">
+  <button type="button" popovertarget="view-ready" popovertargetaction="hide" aria-label="Закрыть" autofocus>
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="pan"><img src="ready.webp" alt="Следующая смена" loading="lazy"></div>
+  
+</div>
+
       
     </div>
     

@@ -38,7 +38,7 @@
 .work { background:white; display:flex; flex-direction:column; border-radius:24px; overflow:hidden; }
 .print { display:block; padding:7%; background:var(--paper); overflow:hidden; }
 .print img { width:100%; height:auto; border-radius:8px; box-shadow:0 8px 24px #14142d22; transition:transform .28s; }
-.work:hover img,figure .print:hover img { transform:scale(1.035); }
+.work:hover img { transform:scale(1.035); }
 .summary { padding:clamp(22px,2vw,36px); display:flex; flex-direction:column; flex:1; align-items:start; }
 .category { color:#57576e; text-transform:uppercase; font-size:13px; letter-spacing:.08em; font-weight:500; }
 .work h2,figcaption h2 { margin:16px 0; text-wrap:balance; }
@@ -48,20 +48,35 @@
 .read { margin-top:auto; padding-top:32px; gap:10px; }
 .work:hover .read,.read:hover { text-decoration:underline; text-underline-offset:5px; }
 .portfolio figure { margin:0; display:grid; grid-template-columns:1fr 2.2fr; align-items:center; gap:5%; border-top:1px solid #dcdce2; padding-block:clamp(36px,4vw,70px); }
-figure .print { border-radius:22px; cursor:zoom-in; padding:4.5%; }
+figure button { border:0; padding:0; background:none; min-width:0; }
+figure button[popovertarget] { cursor:zoom-in; }
+figure .print { border-radius:22px; padding:4.5%; }
 .phones { display:grid; grid-template-columns:repeat(2,minmax(0,280px)); gap:5%; justify-content:center; padding:5%; background:var(--paper); border-radius:22px; }
-.phones a { cursor:zoom-in; text-align:center; }
-.phones img { width:100%; height:auto; border-radius:clamp(10px,1.5vw,24px); box-shadow:0 8px 24px #14142d22; }
+.phones > button img { width:100%; height:auto; border-radius:clamp(10px,1.5vw,24px); box-shadow:0 8px 24px #14142d22; }
 .phones span { display:inline-block; margin-top:14px; font-size:clamp(14px,1.2vw,18px); font-weight:500; }
-.phones a:hover span { text-decoration:underline; }
-figcaption .read { width:fit-content; }
+.viewer { display:none; border:0; padding:0; background:transparent; overflow:visible; max-width:96vw; max-height:none; }
+.viewer:popover-open { display:block; }
+.viewer::backdrop { background:rgba(14,15,28,.9); backdrop-filter:blur(4px); }
+html:has(.viewer) { scrollbar-gutter:stable; }
+html:has(.viewer:popover-open) { overflow:hidden; }
+.viewer button[popovertarget] { display:grid; place-items:center; width:44px; height:44px; position:fixed; top:8px; right:8px; z-index:1; border-radius:50%; color:white; background:#252638; cursor:pointer; }
+.viewer button:is(:hover,:focus-visible) { background:var(--accent); outline:2px solid white; }
+.pan { border-radius:10px; overflow:auto; overscroll-behavior:contain; }
+.pan img { width:auto; max-width:96vw; max-height:min(90dvh,100dvh - 64px); }
+.portrait img { max-width:min(96vw,440px); }
+.pan-hint { display:none; }
+@media(max-width:850px) and (orientation:portrait){
+ .viewer:not(.portrait) .pan { scrollbar-width:none; }
+ .viewer:not(.portrait) .pan img { max-width:none; width:min(1050px,108dvh); max-height:none; }
+ .pan-hint { display:block; color:white; font-size:14px; text-align:center; margin-top:12px; }
+}
 .afterword { border-top:1px solid #dcdce2; padding-block:44px; }
 .afterword>p { margin-top:18px; max-width:46em; }
 .uses { margin-top:36px; gap:36px; }
 .uses h3 { font-weight:500; font-size:23px; margin-bottom:10px; }
 .back { display:inline-block; padding:12px 0; }
 .portfolio .footer { margin-top:clamp(64px,8vw,130px); }
-.portfolio a:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+.portfolio :is(a,figure > button,.phones > button):focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
 @media(max-width:1050px){
  .shelf,.uses { grid-template-columns:1fr; }
  .work { display:grid; grid-template-columns:1fr 1fr; }
@@ -105,105 +120,171 @@ figcaption .read { width:fit-content; }
   
   <figure>
     <figcaption>
-      <div>
-        <span class="category">01 / Поиск с ИИ</span>
-        <h2>Ответ со ссылками на источники</h2>
-        <p>В этом сценарии ИИ-агенты ищут упоминания, сверяют связи и собирают ответ. Когда исследователь выбирает дату, рядом подсвечивается строка маршрутного листа.</p>
-      </div>
-      <a class="read" href="answer.webp">Увеличить <span aria-hidden="true">↗</span></a>
+      <span class="category">01 / Поиск с ИИ</span>
+      <h2>Ответ со ссылками на источники</h2>
+      <p>В этом сценарии ИИ-агенты ищут упоминания, сверяют связи и собирают ответ. Когда исследователь выбирает дату, рядом подсвечивается строка маршрутного листа.</p>
     </figcaption>
     
-    <a href="answer.webp" class="print" aria-label="Увеличить экран «Ответ со ссылками на источники»">
+    <button type="button" class="print" popovertarget="view-answer" aria-label="Рассмотреть экран «Ответ со ссылками на источники»">
       <img src="answer.webp" alt="Ответ со ссылками на источники" width="1440" height="960" >
-    </a>
+    </button>
+    
+
+<div id="view-answer" class="viewer" popover role="dialog" aria-label="Ответ со ссылками на источники">
+  <button type="button" popovertarget="view-answer" popovertargetaction="hide" aria-label="Закрыть" autofocus>
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="pan"><img src="answer.webp" alt="Ответ со ссылками на источники" loading="lazy"></div>
+  <p class="pan-hint">Двигайте снимок влево и вправо</p>
+</div>
+
     
   </figure>
   
   <figure>
     <figcaption>
-      <div>
-        <span class="category">02 / Поиск с ИИ</span>
-        <h2>От фотографии к тексту</h2>
-        <p>В дневнике написано «озеро Тихое». При распознавании получилось «Тихос». Исследователь сверяет название по снимку. После исправления дневник и маршрутный лист связывает одно место.</p>
-      </div>
-      <a class="read" href="document.webp">Увеличить <span aria-hidden="true">↗</span></a>
+      <span class="category">02 / Поиск с ИИ</span>
+      <h2>От фотографии к тексту</h2>
+      <p>В дневнике написано «озеро Тихое». При распознавании получилось «Тихос». Исследователь сверяет название по снимку. После исправления дневник и маршрутный лист связывает одно место.</p>
     </figcaption>
     
-    <a href="document.webp" class="print" aria-label="Увеличить экран «От фотографии к тексту»">
+    <button type="button" class="print" popovertarget="view-document" aria-label="Рассмотреть экран «От фотографии к тексту»">
       <img src="document.webp" alt="От фотографии к тексту" width="1440" height="960" loading="lazy">
-    </a>
+    </button>
+    
+
+<div id="view-document" class="viewer" popover role="dialog" aria-label="От фотографии к тексту">
+  <button type="button" popovertarget="view-document" popovertargetaction="hide" aria-label="Закрыть" autofocus>
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="pan"><img src="document.webp" alt="От фотографии к тексту" loading="lazy"></div>
+  <p class="pan-hint">Двигайте снимок влево и вправо</p>
+</div>
+
     
   </figure>
   
   <figure>
     <figcaption>
-      <div>
-        <span class="category">03 / Поиск с ИИ</span>
-        <h2>Человек или тёзка?</h2>
-        <p>В ведомости Вера Лесина указана как геолог. В дневнике есть запись о том, что она взяла пробу воды. Если это разные люди, исследователь разделяет карточки. У каждой остаётся ссылка на свою строку.</p>
-      </div>
-      <a class="read" href="links.webp">Увеличить <span aria-hidden="true">↗</span></a>
+      <span class="category">03 / Поиск с ИИ</span>
+      <h2>Человек или тёзка?</h2>
+      <p>В ведомости Вера Лесина указана как геолог. В дневнике есть запись о том, что она взяла пробу воды. Если это разные люди, исследователь разделяет карточки. У каждой остаётся ссылка на свою строку.</p>
     </figcaption>
     
-    <a href="links.webp" class="print" aria-label="Увеличить экран «Человек или тёзка?»">
+    <button type="button" class="print" popovertarget="view-links" aria-label="Рассмотреть экран «Человек или тёзка?»">
       <img src="links.webp" alt="Человек или тёзка?" width="1440" height="960" loading="lazy">
-    </a>
+    </button>
+    
+
+<div id="view-links" class="viewer" popover role="dialog" aria-label="Человек или тёзка?">
+  <button type="button" popovertarget="view-links" popovertargetaction="hide" aria-label="Закрыть" autofocus>
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="pan"><img src="links.webp" alt="Человек или тёзка?" loading="lazy"></div>
+  <p class="pan-hint">Двигайте снимок влево и вправо</p>
+</div>
+
     
   </figure>
   
   <figure>
     <figcaption>
-      <div>
-        <span class="category">04 / Поиск с ИИ</span>
-        <h2>Где Вера Лесина взяла пробу воды?</h2>
-        <p>В дневнике есть дата и номер пробы. В маршрутном листе указана стоянка у озера. Этого мало, чтобы установить место отбора. Пока нет подтверждения, в таблице останется пустое поле.</p>
-      </div>
-      <a class="read" href="missing.webp">Увеличить <span aria-hidden="true">↗</span></a>
+      <span class="category">04 / Поиск с ИИ</span>
+      <h2>Где Вера Лесина взяла пробу воды?</h2>
+      <p>В дневнике есть дата и номер пробы. В маршрутном листе указана стоянка у озера. Этого мало, чтобы установить место отбора. Пока нет подтверждения, в таблице останется пустое поле.</p>
     </figcaption>
     
-    <a href="missing.webp" class="print" aria-label="Увеличить экран «Где Вера Лесина взяла пробу воды?»">
+    <button type="button" class="print" popovertarget="view-missing" aria-label="Рассмотреть экран «Где Вера Лесина взяла пробу воды?»">
       <img src="missing.webp" alt="Где Вера Лесина взяла пробу воды?" width="1440" height="960" loading="lazy">
-    </a>
+    </button>
+    
+
+<div id="view-missing" class="viewer" popover role="dialog" aria-label="Где Вера Лесина взяла пробу воды?">
+  <button type="button" popovertarget="view-missing" popovertargetaction="hide" aria-label="Закрыть" autofocus>
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="pan"><img src="missing.webp" alt="Где Вера Лесина взяла пробу воды?" loading="lazy"></div>
+  <p class="pan-hint">Двигайте снимок влево и вправо</p>
+</div>
+
     
   </figure>
   
   <figure>
     <figcaption>
-      <div>
-        <span class="category">05 / Поиск с ИИ</span>
-        <h2>Ответ нашёлся в журнале проб</h2>
-        <p>В журнале совпали дата и номер пробы. Теперь известно, что Вера взяла воду в ручье у озера. Исследователь копирует в таблицу готовую строку с названиями документов и номерами строк.</p>
-      </div>
-      <a class="read" href="confirmed.webp">Увеличить <span aria-hidden="true">↗</span></a>
+      <span class="category">05 / Поиск с ИИ</span>
+      <h2>Ответ нашёлся в журнале проб</h2>
+      <p>В журнале совпали дата и номер пробы. Теперь известно, что Вера взяла воду в ручье у озера. Исследователь копирует в таблицу готовую строку с названиями документов и номерами строк.</p>
     </figcaption>
     
-    <a href="confirmed.webp" class="print" aria-label="Увеличить экран «Ответ нашёлся в журнале проб»">
+    <button type="button" class="print" popovertarget="view-confirmed" aria-label="Рассмотреть экран «Ответ нашёлся в журнале проб»">
       <img src="confirmed.webp" alt="Ответ нашёлся в журнале проб" width="1440" height="960" loading="lazy">
-    </a>
+    </button>
+    
+
+<div id="view-confirmed" class="viewer" popover role="dialog" aria-label="Ответ нашёлся в журнале проб">
+  <button type="button" popovertarget="view-confirmed" popovertargetaction="hide" aria-label="Закрыть" autofocus>
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="pan"><img src="confirmed.webp" alt="Ответ нашёлся в журнале проб" loading="lazy"></div>
+  <p class="pan-hint">Двигайте снимок влево и вправо</p>
+</div>
+
     
   </figure>
   
   <figure>
     <figcaption>
-      <div>
-        <span class="category">06 / Поиск с ИИ</span>
-        <h2>Проверка источника с телефона</h2>
-        <p>Цифра рядом с ответом ведёт к нужной строке. В третьей строке журнала видно, где взяли пробу № 17. Соседняя запись про родник относится к другой пробе.</p>
-      </div>
-      
+      <span class="category">06 / Поиск с ИИ</span>
+      <h2>Проверка источника с телефона</h2>
+      <p>Цифра рядом с ответом ведёт к нужной строке. В третьей строке журнала видно, где взяли пробу № 17. Соседняя запись про родник относится к другой пробе.</p>
     </figcaption>
     
     <div class="phones">
       
-      <a href="finding.webp" aria-label="Увеличить экран «Ответ»">
+      <button type="button" popovertarget="view-finding" aria-label="Рассмотреть экран «Ответ»">
         <img src="finding.webp" width="390" height="844" alt="Ответ" loading="lazy">
-        <span>Ответ ↗</span>
-      </a>
+        <span>Ответ</span>
+      </button>
       
-      <a href="source.webp" aria-label="Увеличить экран «Строка журнала»">
+
+<div id="view-finding" class="viewer portrait" popover role="dialog" aria-label="Ответ">
+  <button type="button" popovertarget="view-finding" popovertargetaction="hide" aria-label="Закрыть" autofocus>
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="pan"><img src="finding.webp" alt="Ответ" loading="lazy"></div>
+  
+</div>
+
+      
+      <button type="button" popovertarget="view-source" aria-label="Рассмотреть экран «Строка журнала»">
         <img src="source.webp" width="390" height="844" alt="Строка журнала" loading="lazy">
-        <span>Строка журнала ↗</span>
-      </a>
+        <span>Строка журнала</span>
+      </button>
+      
+
+<div id="view-source" class="viewer portrait" popover role="dialog" aria-label="Строка журнала">
+  <button type="button" popovertarget="view-source" popovertargetaction="hide" aria-label="Закрыть" autofocus>
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="pan"><img src="source.webp" alt="Строка журнала" loading="lazy"></div>
+  
+</div>
+
       
     </div>
     

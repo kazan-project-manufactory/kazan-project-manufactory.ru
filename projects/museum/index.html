@@ -38,7 +38,7 @@
 .work { background:white; display:flex; flex-direction:column; border-radius:24px; overflow:hidden; }
 .print { display:block; padding:7%; background:var(--paper); overflow:hidden; }
 .print img { width:100%; height:auto; border-radius:8px; box-shadow:0 8px 24px #14142d22; transition:transform .28s; }
-.work:hover img,figure .print:hover img { transform:scale(1.035); }
+.work:hover img { transform:scale(1.035); }
 .summary { padding:clamp(22px,2vw,36px); display:flex; flex-direction:column; flex:1; align-items:start; }
 .category { color:#57576e; text-transform:uppercase; font-size:13px; letter-spacing:.08em; font-weight:500; }
 .work h2,figcaption h2 { margin:16px 0; text-wrap:balance; }
@@ -48,20 +48,35 @@
 .read { margin-top:auto; padding-top:32px; gap:10px; }
 .work:hover .read,.read:hover { text-decoration:underline; text-underline-offset:5px; }
 .portfolio figure { margin:0; display:grid; grid-template-columns:1fr 2.2fr; align-items:center; gap:5%; border-top:1px solid #dcdce2; padding-block:clamp(36px,4vw,70px); }
-figure .print { border-radius:22px; cursor:zoom-in; padding:4.5%; }
+figure button { border:0; padding:0; background:none; min-width:0; }
+figure button[popovertarget] { cursor:zoom-in; }
+figure .print { border-radius:22px; padding:4.5%; }
 .phones { display:grid; grid-template-columns:repeat(2,minmax(0,280px)); gap:5%; justify-content:center; padding:5%; background:var(--paper); border-radius:22px; }
-.phones a { cursor:zoom-in; text-align:center; }
-.phones img { width:100%; height:auto; border-radius:clamp(10px,1.5vw,24px); box-shadow:0 8px 24px #14142d22; }
+.phones > button img { width:100%; height:auto; border-radius:clamp(10px,1.5vw,24px); box-shadow:0 8px 24px #14142d22; }
 .phones span { display:inline-block; margin-top:14px; font-size:clamp(14px,1.2vw,18px); font-weight:500; }
-.phones a:hover span { text-decoration:underline; }
-figcaption .read { width:fit-content; }
+.viewer { display:none; border:0; padding:0; background:transparent; overflow:visible; max-width:96vw; max-height:none; }
+.viewer:popover-open { display:block; }
+.viewer::backdrop { background:rgba(14,15,28,.9); backdrop-filter:blur(4px); }
+html:has(.viewer) { scrollbar-gutter:stable; }
+html:has(.viewer:popover-open) { overflow:hidden; }
+.viewer button[popovertarget] { display:grid; place-items:center; width:44px; height:44px; position:fixed; top:8px; right:8px; z-index:1; border-radius:50%; color:white; background:#252638; cursor:pointer; }
+.viewer button:is(:hover,:focus-visible) { background:var(--accent); outline:2px solid white; }
+.pan { border-radius:10px; overflow:auto; overscroll-behavior:contain; }
+.pan img { width:auto; max-width:96vw; max-height:min(90dvh,100dvh - 64px); }
+.portrait img { max-width:min(96vw,440px); }
+.pan-hint { display:none; }
+@media(max-width:850px) and (orientation:portrait){
+ .viewer:not(.portrait) .pan { scrollbar-width:none; }
+ .viewer:not(.portrait) .pan img { max-width:none; width:min(1050px,108dvh); max-height:none; }
+ .pan-hint { display:block; color:white; font-size:14px; text-align:center; margin-top:12px; }
+}
 .afterword { border-top:1px solid #dcdce2; padding-block:44px; }
 .afterword>p { margin-top:18px; max-width:46em; }
 .uses { margin-top:36px; gap:36px; }
 .uses h3 { font-weight:500; font-size:23px; margin-bottom:10px; }
 .back { display:inline-block; padding:12px 0; }
 .portfolio .footer { margin-top:clamp(64px,8vw,130px); }
-.portfolio a:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+.portfolio :is(a,figure > button,.phones > button):focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
 @media(max-width:1050px){
  .shelf,.uses { grid-template-columns:1fr; }
  .work { display:grid; grid-template-columns:1fr 1fr; }
@@ -105,105 +120,171 @@ figcaption .read { width:fit-content; }
   
   <figure>
     <figcaption>
-      <div>
-        <span class="category">01 / Учёт фондов</span>
-        <h2>Что видно в карточке вазы</h2>
-        <p>Ваза К-184 находится в хранилище № 1. Рядом с фотографией видны акт и расхождение в размерах. Хранитель может сразу открыть исходную запись и сверить высоту.</p>
-      </div>
-      <a class="read" href="record.webp">Увеличить <span aria-hidden="true">↗</span></a>
+      <span class="category">01 / Учёт фондов</span>
+      <h2>Что видно в карточке вазы</h2>
+      <p>Ваза К-184 находится в хранилище № 1. Рядом с фотографией видны акт и расхождение в размерах. Хранитель может сразу открыть исходную запись и сверить высоту.</p>
     </figcaption>
     
-    <a href="record.webp" class="print" aria-label="Увеличить экран «Что видно в карточке вазы»">
+    <button type="button" class="print" popovertarget="view-record" aria-label="Рассмотреть экран «Что видно в карточке вазы»">
       <img src="record.webp" alt="Что видно в карточке вазы" width="1440" height="960" >
-    </a>
+    </button>
+    
+
+<div id="view-record" class="viewer" popover role="dialog" aria-label="Что видно в карточке вазы">
+  <button type="button" popovertarget="view-record" popovertargetaction="hide" aria-label="Закрыть" autofocus>
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="pan"><img src="record.webp" alt="Что видно в карточке вазы" loading="lazy"></div>
+  <p class="pan-hint">Двигайте снимок влево и вправо</p>
+</div>
+
     
   </figure>
   
   <figure>
     <figcaption>
-      <div>
-        <span class="category">02 / Учёт фондов</span>
-        <h2>Что перенеслось из КАМИС</h2>
-        <p>В пробной партии шесть карточек, одна фотография и шесть связей с актами. Пять карточек прошли сверку. Из отчёта хранитель открывает шестую и видит, какое поле проверить.</p>
-      </div>
-      <a class="read" href="report.webp">Увеличить <span aria-hidden="true">↗</span></a>
+      <span class="category">02 / Учёт фондов</span>
+      <h2>Что перенеслось из КАМИС</h2>
+      <p>В пробной партии шесть карточек, одна фотография и шесть связей с актами. Пять карточек прошли сверку. Из отчёта хранитель открывает шестую и видит, какое поле проверить.</p>
     </figcaption>
     
-    <a href="report.webp" class="print" aria-label="Увеличить экран «Что перенеслось из КАМИС»">
+    <button type="button" class="print" popovertarget="view-report" aria-label="Рассмотреть экран «Что перенеслось из КАМИС»">
       <img src="report.webp" alt="Что перенеслось из КАМИС" width="1440" height="960" loading="lazy">
-    </a>
+    </button>
+    
+
+<div id="view-report" class="viewer" popover role="dialog" aria-label="Что перенеслось из КАМИС">
+  <button type="button" popovertarget="view-report" popovertargetaction="hide" aria-label="Закрыть" autofocus>
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="pan"><img src="report.webp" alt="Что перенеслось из КАМИС" loading="lazy"></div>
+  <p class="pan-hint">Двигайте снимок влево и вправо</p>
+</div>
+
     
   </figure>
   
   <figure>
     <figcaption>
-      <div>
-        <span class="category">03 / Учёт фондов</span>
-        <h2>Как найти ошибку в размерах</h2>
-        <p>Для проверки мы поменяли местами цифры в высоте вазы. В исходной записи 24 см, в новой — 42 см. Хранитель возвращает верное значение. Теперь все шесть карточек совпадают с источником.</p>
-      </div>
-      <a class="read" href="migration.webp">Увеличить <span aria-hidden="true">↗</span></a>
+      <span class="category">03 / Учёт фондов</span>
+      <h2>Как найти ошибку в размерах</h2>
+      <p>Для проверки мы поменяли местами цифры в высоте вазы. В исходной записи 24 см, в новой — 42 см. Хранитель возвращает верное значение. Теперь все шесть карточек совпадают с источником.</p>
     </figcaption>
     
-    <a href="migration.webp" class="print" aria-label="Увеличить экран «Как найти ошибку в размерах»">
+    <button type="button" class="print" popovertarget="view-migration" aria-label="Рассмотреть экран «Как найти ошибку в размерах»">
       <img src="migration.webp" alt="Как найти ошибку в размерах" width="1440" height="960" loading="lazy">
-    </a>
+    </button>
+    
+
+<div id="view-migration" class="viewer" popover role="dialog" aria-label="Как найти ошибку в размерах">
+  <button type="button" popovertarget="view-migration" popovertargetaction="hide" aria-label="Закрыть" autofocus>
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="pan"><img src="migration.webp" alt="Как найти ошибку в размерах" loading="lazy"></div>
+  <p class="pan-hint">Двигайте снимок влево и вправо</p>
+</div>
+
     
   </figure>
   
   <figure>
     <figcaption>
-      <div>
-        <span class="category">04 / Учёт фондов</span>
-        <h2>От хранилища до выставки</h2>
-        <p>Вазу К-184 передают на выставку «Волжская керамика». Новое место появляется в карточке, а акт № 88 остаётся в истории.</p>
-      </div>
-      <a class="read" href="movement.webp">Увеличить <span aria-hidden="true">↗</span></a>
+      <span class="category">04 / Учёт фондов</span>
+      <h2>От хранилища до выставки</h2>
+      <p>Вазу К-184 передают на выставку «Волжская керамика». Новое место появляется в карточке, а акт № 88 остаётся в истории.</p>
     </figcaption>
     
-    <a href="movement.webp" class="print" aria-label="Увеличить экран «От хранилища до выставки»">
+    <button type="button" class="print" popovertarget="view-movement" aria-label="Рассмотреть экран «От хранилища до выставки»">
       <img src="movement.webp" alt="От хранилища до выставки" width="1440" height="960" loading="lazy">
-    </a>
+    </button>
+    
+
+<div id="view-movement" class="viewer" popover role="dialog" aria-label="От хранилища до выставки">
+  <button type="button" popovertarget="view-movement" popovertargetaction="hide" aria-label="Закрыть" autofocus>
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="pan"><img src="movement.webp" alt="От хранилища до выставки" loading="lazy"></div>
+  <p class="pan-hint">Двигайте снимок влево и вправо</p>
+</div>
+
     
   </figure>
   
   <figure>
     <figcaption>
-      <div>
-        <span class="category">05 / Учёт фондов</span>
-        <h2>С выставки вернули 28 предметов из 30</h2>
-        <p>С другой выставки, «Форма и цвет», хранитель принимает партию по акту № 89. У двух оставшихся ваз видны зал, срок возврата и ответственный. Когда коллега примет ещё одну вазу, в списке останется только вторая.</p>
-      </div>
-      <a class="read" href="returns.webp">Увеличить <span aria-hidden="true">↗</span></a>
+      <span class="category">05 / Учёт фондов</span>
+      <h2>С выставки вернули 28 предметов из 30</h2>
+      <p>С другой выставки, «Форма и цвет», хранитель принимает партию по акту № 89. У двух оставшихся ваз видны зал, срок возврата и ответственный. Когда коллега примет ещё одну вазу, в списке останется только вторая.</p>
     </figcaption>
     
-    <a href="returns.webp" class="print" aria-label="Увеличить экран «С выставки вернули 28 предметов из 30»">
+    <button type="button" class="print" popovertarget="view-returns" aria-label="Рассмотреть экран «С выставки вернули 28 предметов из 30»">
       <img src="returns.webp" alt="С выставки вернули 28 предметов из 30" width="1440" height="960" loading="lazy">
-    </a>
+    </button>
+    
+
+<div id="view-returns" class="viewer" popover role="dialog" aria-label="С выставки вернули 28 предметов из 30">
+  <button type="button" popovertarget="view-returns" popovertargetaction="hide" aria-label="Закрыть" autofocus>
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="pan"><img src="returns.webp" alt="С выставки вернули 28 предметов из 30" loading="lazy"></div>
+  <p class="pan-hint">Двигайте снимок влево и вправо</p>
+</div>
+
     
   </figure>
   
   <figure>
     <figcaption>
-      <div>
-        <span class="category">06 / Учёт фондов</span>
-        <h2>Сверка в зале с телефона</h2>
-        <p>Хранитель выбирает керамику и выставочный зал. Достаточно ввести три цифры с этикетки, чтобы найти вазу В-302 и открыть её карточку прямо у витрины.</p>
-      </div>
-      
+      <span class="category">06 / Учёт фондов</span>
+      <h2>Сверка в зале с телефона</h2>
+      <p>Хранитель выбирает керамику и выставочный зал. Достаточно ввести три цифры с этикетки, чтобы найти вазу В-302 и открыть её карточку прямо у витрины.</p>
     </figcaption>
     
     <div class="phones">
       
-      <a href="search.webp" aria-label="Увеличить экран «Поиск по номеру»">
+      <button type="button" popovertarget="view-search" aria-label="Рассмотреть экран «Поиск по номеру»">
         <img src="search.webp" width="390" height="844" alt="Поиск по номеру" loading="lazy">
-        <span>Поиск по номеру ↗</span>
-      </a>
+        <span>Поиск по номеру</span>
+      </button>
       
-      <a href="vase.webp" aria-label="Увеличить экран «Карточка вазы»">
+
+<div id="view-search" class="viewer portrait" popover role="dialog" aria-label="Поиск по номеру">
+  <button type="button" popovertarget="view-search" popovertargetaction="hide" aria-label="Закрыть" autofocus>
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="pan"><img src="search.webp" alt="Поиск по номеру" loading="lazy"></div>
+  
+</div>
+
+      
+      <button type="button" popovertarget="view-vase" aria-label="Рассмотреть экран «Карточка вазы»">
         <img src="vase.webp" width="390" height="844" alt="Карточка вазы" loading="lazy">
-        <span>Карточка вазы ↗</span>
-      </a>
+        <span>Карточка вазы</span>
+      </button>
+      
+
+<div id="view-vase" class="viewer portrait" popover role="dialog" aria-label="Карточка вазы">
+  <button type="button" popovertarget="view-vase" popovertargetaction="hide" aria-label="Закрыть" autofocus>
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="pan"><img src="vase.webp" alt="Карточка вазы" loading="lazy"></div>
+  
+</div>
+
       
     </div>
     

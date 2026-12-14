@@ -28,7 +28,7 @@
 .opening { align-items:end; padding-block:clamp(44px,6vw,100px); }
 .portfolio h1,.portfolio h2 { font:400 clamp(30px,2.5vw,42px)/1.12 var(--font-display); letter-spacing:-.035em; }
 .portfolio h1 { font-size:clamp(54px,7.4vw,114px); line-height:1; max-width:55%; }
-.opening p,.afterword>p { font-size:clamp(18px,1.6vw,26px); line-height:1.4; max-width:48%; }
+.opening p { font-size:clamp(18px,1.6vw,26px); line-height:1.4; max-width:48%; }
 @media(min-width:1051px){.portfolio article h1 { font-size:min(5.5vw,82px); }}
 .opening p { padding-bottom:.2em; }
 .product { align-items:start; }
@@ -39,9 +39,9 @@
 .chapter { display:grid; grid-template-columns:1fr 1.45fr; align-items:center; gap:5%; background:var(--paper); border-radius:22px; padding:clamp(24px,3vw,50px); }
 .portfolio .chapter + figure { border-top:0; }
 .shelf,.uses { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
-.museum { --paper:#ccd7fb; }
-.library { --paper:#efdbc4; }
-.archive { --paper:#c1e1d6; }
+.museum { --paper:#ccd7fb; --cover:#213f99; }
+.library { --paper:#efdbc4; --cover:#46273f; }
+.archive { --paper:#c1e1d6; --cover:#075650; }
 .work { background:white; display:flex; flex-direction:column; border-radius:24px; overflow:hidden; }
 .print { display:block; padding:7%; background:var(--paper); overflow:hidden; }
 .print img { width:100%; height:auto; border-radius:8px; box-shadow:0 8px 24px #14142d22; transition:transform .28s; }
@@ -81,9 +81,17 @@ html:has(.viewer:popover-open) { overflow:hidden; }
  .pan-hint { display:block; color:white; font-size:14px; text-align:center; margin-top:12px; }
 }
 .afterword { border-top:1px solid #dcdce2; padding-block:44px; }
-.afterword>p { margin-top:18px; max-width:46em; }
-.afterword .project-contact { font-size:clamp(16px,1.35vw,21px); }
-.project-contact a { display:inline-block; max-width:100%; padding-block:10px; color:var(--accent); overflow-wrap:anywhere; text-decoration:underline; text-underline-offset:4px; }
+.invitation {
+  display:grid; grid-template-columns:1fr 1fr; gap:6%; padding:clamp(24px,4vw,64px);
+  background:var(--cover); color:white; border-radius:22px; margin-bottom:20px; scroll-margin-top:24px;
+}
+.invitation h2 { font-size:clamp(28px,3vw,48px); text-wrap:balance; color:var(--paper); }
+.invitation p { font-size:clamp(17px,1.35vw,21px); line-height:1.48; }
+.invitation p + p { margin-top:14px; }
+.invitation a { display:inline-flex; align-items:center; gap:12px; min-height:44px; margin-top:18px; font-weight:500; font-size:clamp(16px,1.35vw,21px); }
+.invitation a span { text-decoration:underline; text-underline-offset:5px; }
+.invitation a:hover { color:var(--paper); }
+.portfolio .invitation a:focus-visible { outline-color:white; }
 .uses { margin-top:36px; gap:36px; }
 .uses h3 { font-weight:500; font-size:23px; margin-bottom:10px; }
 .back { display:inline-block; padding:12px 0; color:var(--accent); font-weight:500; font-size:18px; }
@@ -98,7 +106,7 @@ html:has(.viewer:popover-open) { overflow:hidden; }
  .opening p { max-width:36em; }
  .portfolio figure { grid-template-columns:1fr; gap:24px; }
  .product > div { max-width:42em; }
- .chapter { grid-template-columns:1fr; gap:16px; }
+ .chapter,.invitation { grid-template-columns:1fr; gap:16px; }
  figcaption { max-width:42em; }
 }
 @media(max-width:700px){
@@ -113,8 +121,13 @@ html:has(.viewer:popover-open) { overflow:hidden; }
  .opening br { display:none; }
  .summary p,figcaption p { font-size:16px; }
  .print img { border-radius:4px; }
+ .invitation { padding:22px 18px; }
+ .invitation h2 { font-size:clamp(23px,6.5vw,30px); }
+ .invitation p { font-size:16px; }
+ .invitation a { gap:8px; font-size:clamp(14px,4vw,16px); letter-spacing:-.025em; }
  .portfolio .footer .wrap { align-items:start; flex-direction:column; }
 }
+@media(max-width:360px){.invitation svg { display:none; }}
 @media(prefers-reduced-motion:reduce){.print img { transition:none; }}
 </style>
 
@@ -328,11 +341,19 @@ html:has(.viewer:popover-open) { overflow:hidden; }
     </div>
   </section>
   
-  <section class="afterword">
-    <h2>Как оценить точность на своём архиве</h2>
-    <p>Для первой встречи достаточно описать документы и назвать пару вопросов с известными ответами. Согласуем, где можно обрабатывать снимки. На пробной подборке сравним результат с ручной разметкой и посчитаем пропуски, ложные совпадения и время проверки.</p>
-    
-    <p class="project-contact">Чтобы договориться о показе, напишите нам.<br><a href="mailto:alex@kazan-project-manufactory.ru">alex@kazan-project-manufactory.ru</a></p>
+  <section class="invitation" id="demo" aria-labelledby="demo-title">
+    <h2 id="demo-title">Покажем, как искать ответы в вашем архиве</h2>
+    <div>
+      <p>Для первой встречи достаточно описать документы и задать пару вопросов, ответы на которые вы знаете. Согласуем, где можно обрабатывать снимки. На пробной подборке сравним результат с ручной разметкой и посчитаем пропуски, ложные совпадения и время проверки.</p>
+      
+      <a href="mailto:alex@kazan-project-manufactory.ru">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="3"/>
+          <path d="m3 6 9 7 9-7"/>
+        </svg>
+        <span>alex@kazan-project-manufactory.ru</span>
+      </a>
+    </div>
   </section>
   <a class="back" href="/projects/">← Все проекты</a>
 </article>

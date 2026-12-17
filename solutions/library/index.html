@@ -215,6 +215,32 @@ html:has(.viewer:popover-open) { overflow:hidden; }
   
   <figure>
     <figcaption>
+      <span class="category">Оцифровка карточек</span>
+      <h2>Как перенести бумажную карточку в электронный каталог</h2>
+      <p>Библиотекарь видит скан рядом с распознанным текстом. На карточке напечатано 1968, а в поле года стоит 1988. Библиотекарь исправляет год и проверяет, как запись будет выглядеть в формате RUSMARC.</p>
+    </figcaption>
+    
+    <button type="button" class="print" popovertarget="view-cards" aria-label="Рассмотреть экран «Как перенести бумажную карточку в электронный каталог»">
+      <img src="cards.webp" alt="Как перенести бумажную карточку в электронный каталог" width="1440" height="960" loading="lazy">
+    </button>
+    
+
+<div id="view-cards" class="viewer" popover role="dialog" aria-label="Как перенести бумажную карточку в электронный каталог">
+  <button type="button" popovertarget="view-cards" popovertargetaction="hide" aria-label="Закрыть" autofocus>
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="pan"><img src="cards.webp" alt="Как перенести бумажную карточку в электронный каталог" loading="lazy"></div>
+  <p class="pan-hint">Двигайте снимок влево и вправо</p>
+</div>
+
+    
+  </figure>
+  
+  
+  <figure>
+    <figcaption>
       <span class="category">Формуляр читателя</span>
       <h2>От возврата к новой брони</h2>
       <p>Виктор Лисов вернул «Маяки Севера» в филиал № 2. В его формуляре видно, что книг на руках не осталось. Здесь же библиотекарь может отложить вернувшийся экземпляр № 002718 для другого читателя.</p>
